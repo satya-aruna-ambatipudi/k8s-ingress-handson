@@ -42,6 +42,7 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/tags: Project=roboshop,Environment=dev
 spec:
+  ingressClassName: alb
   rules:
   - host: "app1.asadaws2026.online"
     http:
