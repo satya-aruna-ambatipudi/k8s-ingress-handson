@@ -1,0 +1,7 @@
+apiVersion: widgets.example.com
+kind: Widget
+metadata:
+  name: blue-widget
+spec:
+  color: blue
+  size: 10
