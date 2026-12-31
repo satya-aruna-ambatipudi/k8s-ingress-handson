@@ -41,6 +41,7 @@ metadata:
    # alb.ingress.kubernetes.io/certificate-arn: 
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/tags: Project=roboshop,Environment=dev
+    alb.ingress.kubernetes.io/group.name: roboshop
 spec:
   ingressClassName: alb
   rules:
