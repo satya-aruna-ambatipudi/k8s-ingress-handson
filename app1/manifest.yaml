@@ -30,3 +30,26 @@ spec:
   - protocol: TCP
     port: 80 # service port
     targetPort: 80 # container port
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app1
+  annotations: 
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+   # alb.ingress.kubernetes.io/certificate-arn: 
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/tags: Project=roboshop,Environment=dev
+spec:
+  rules:
+  - host: "app1.asadaws2026.online"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: app1
+            port:
+              number: 80
